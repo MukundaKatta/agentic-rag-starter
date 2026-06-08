@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Any, Callable
 
@@ -54,11 +55,14 @@ def make_expand_query_tool() -> ToolSpec:
     }
 
     def _expand(query: str) -> str:
-        words = query.lower().split()
+        # Match on word tokens (case-insensitive, punctuation-stripped) so that
+        # queries like "refund?" or "Shipping," still trigger expansion.
+        seen: set[str] = set()
         extra: list[str] = []
-        for w in words:
-            if w in SYNONYMS:
-                extra.append(SYNONYMS[w])
+        for token in re.findall(r"[A-Za-z]+", query.lower()):
+            if token in SYNONYMS and token not in seen:
+                seen.add(token)
+                extra.append(SYNONYMS[token])
         if not extra:
             return query
         return query + " " + " ".join(extra)

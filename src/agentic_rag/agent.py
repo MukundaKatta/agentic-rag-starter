@@ -152,7 +152,9 @@ class Agent:
                 try:
                     result = tool.fn(**args)
                 except TypeError as exc:
-                    history.append(Step(kind="observation", content={"error": str(exc)}))
+                    history.append(
+                        Step(kind="observation", content={"error": str(exc)})
+                    )
                     continue
                 # Track the most recent retrieved chunks for fallback citations.
                 last_hits = self._lookup_chunks([r["id"] for r in result])

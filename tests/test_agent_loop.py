@@ -49,9 +49,7 @@ def test_agent_falls_back_to_last_hits_when_citations_missing():
     idx.add(_mk("only", "Single doc text."))
     script = [
         json.dumps({"tool": "search", "args": {"query": "doc"}}),
-        json.dumps(
-            {"tool": "final_answer", "args": {"text": "ok", "citations": []}}
-        ),
+        json.dumps({"tool": "final_answer", "args": {"text": "ok", "citations": []}}),
     ]
     llm = RuleBasedLLM(script=script)
     result = Agent(llm=llm, index=idx).run("anything")

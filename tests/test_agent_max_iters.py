@@ -20,9 +20,7 @@ class _AlwaysSearchLLM:
 
     def complete(self, messages: list[dict]) -> str:
         self.calls += 1
-        return json.dumps(
-            {"tool": "search", "args": {"query": f"q{self.calls}"}}
-        )
+        return json.dumps({"tool": "search", "args": {"query": f"q{self.calls}"}})
 
 
 def test_agent_stops_at_max_iters_with_fallback_answer():

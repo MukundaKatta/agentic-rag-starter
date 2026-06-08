@@ -41,7 +41,9 @@ class RuleBasedLLM:
         # ordering until exhausted.
         self._script: list[str] = list(script or [])
         # Per-rule sequences are lists; track per-rule cursor.
-        self._cursors: dict[str, int] = {k: 0 for k, v in self.rules.items() if isinstance(v, list)}
+        self._cursors: dict[str, int] = {
+            k: 0 for k, v in self.rules.items() if isinstance(v, list)
+        }
 
     def _last_user(self, messages: list[Message]) -> str:
         for msg in reversed(messages):
